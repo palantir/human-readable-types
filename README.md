@@ -16,6 +16,22 @@ The following types are currently provided:
 * [HumanReadableByteCount](human-readable-types/src/main/java/com/palantir/humanreadabletypes/HumanReadableByteCount.java)
 * [HumanReadableDuration](human-readable-types/src/main/java/com/palantir/humanreadabletypes/HumanReadableDuration.java)
 
+### Byte count suffixes
+
+`HumanReadableByteCount` accepts a whole number with an optional case-insensitive suffix. A number without a suffix
+is interpreted as bytes. You can write the suffix with or without a space, as in `10 MiB` or `10MiB`.
+
+| Unit | Binary suffixes | Bytes per unit |
+| --- | --- | ---: |
+| Kibibyte | `Ki`, `KiB` | 2¹⁰ |
+| Mebibyte | `Mi`, `MiB` | 2²⁰ |
+| Gibibyte | `Gi`, `GiB` | 2³⁰ |
+| Tebibyte | `Ti`, `TiB` | 2⁴⁰ |
+| Pebibyte | `Pi`, `PiB` | 2⁵⁰ |
+
+The parser also accepts full unit names such as `mebibytes` and legacy abbreviations such as `m` and `mb`.
+Those legacy abbreviations use binary multiples. See [NIST's Prefixes for Binary Multiples](https://physics.nist.gov/cuu/Units/binary.html).
+
 ### Example Usage
 
 Maven artifacts are published to JCenter. Example Gradle dependency configuration:
@@ -60,7 +76,7 @@ If this class were deserialized from some YAML file this may look something like
 ```yaml
 # example.yml
 maximum-connect-timeout: 2 minutes
-maximum-file-size: 10 mibibytes
+maximum-file-size: 10 MiB
 ```
 
 License
