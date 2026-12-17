@@ -31,13 +31,16 @@ import java.util.regex.Pattern;
 /**
  * A human-readable type for binary quantities.
  * <p>
- * This class allows for parsing strings representing binary quantities into usable byte quantities. Strings should
- * match {@link HumanReadableByteCount#BYTE_COUNT_PATTERN} which represents the numeric binary quantity with a suffix
- * representing the {@link ByteUnit} to use for this byte string. Suffixes may be pluralized or not regardless of the
- * actual numeric quantity.
+ * Parses non-negative whole numbers with an optional case-insensitive unit suffix. A number without a suffix is
+ * interpreted as bytes. The supported binary suffixes are {@code Ki} and {@code KiB}, {@code Mi} and {@code MiB},
+ * {@code Gi} and {@code GiB}, {@code Ti} and {@code TiB}, and {@code Pi} and {@code PiB}. The suffix can follow the
+ * number directly or after a space. Full unit names are accepted in either singular or plural form, and legacy
+ * abbreviations such as {@code m} and {@code mb} use the same binary units.
  * <p>
  * All {@code equal}, {@code compareTo} and {@code hashCode} implementations assume normalized values, i.e. they work
  * off of the total number of bytes. Therefore, {@code 1024 bytes} would be equivalent to {@code 1 kibibyte}.
+ *
+ * @see <a href="https://physics.nist.gov/cuu/Units/binary.html">NIST's Prefixes for Binary Multiples</a>
  */
 public final class HumanReadableByteCount implements Comparable<HumanReadableByteCount>, Serializable {
     /**
@@ -58,20 +61,30 @@ public final class HumanReadableByteCount implements Comparable<HumanReadableByt
         suffixes.put("byte", ByteUnit.BYTE);
         suffixes.put("k", ByteUnit.KiB);
         suffixes.put("kb", ByteUnit.KiB);
+        suffixes.put("ki", ByteUnit.KiB);
+        suffixes.put("kib", ByteUnit.KiB);
         suffixes.put("kibibyte", ByteUnit.KiB);
         suffixes.put("m", ByteUnit.MiB);
         suffixes.put("mb", ByteUnit.MiB);
+        suffixes.put("mi", ByteUnit.MiB);
+        suffixes.put("mib", ByteUnit.MiB);
         // Required for backwards compatibility. "mibibyte" isn't a real unit
         suffixes.put("mibibyte", ByteUnit.MiB);
         suffixes.put("mebibyte", ByteUnit.MiB);
         suffixes.put("g", ByteUnit.GiB);
         suffixes.put("gb", ByteUnit.GiB);
+        suffixes.put("gi", ByteUnit.GiB);
+        suffixes.put("gib", ByteUnit.GiB);
         suffixes.put("gibibyte", ByteUnit.GiB);
         suffixes.put("t", ByteUnit.TiB);
         suffixes.put("tb", ByteUnit.TiB);
+        suffixes.put("ti", ByteUnit.TiB);
+        suffixes.put("tib", ByteUnit.TiB);
         suffixes.put("tebibyte", ByteUnit.TiB);
         suffixes.put("p", ByteUnit.PiB);
         suffixes.put("pb", ByteUnit.PiB);
+        suffixes.put("pi", ByteUnit.PiB);
+        suffixes.put("pib", ByteUnit.PiB);
         suffixes.put("pebibyte", ByteUnit.PiB);
         return suffixes;
     }

@@ -40,7 +40,7 @@ public final class HumanReadableByteCountTests {
 
     @Test
     public void testParseKibiBytes() {
-        assertStringsEqualToBytes(1024L * 10L, "10k", "10kb", "10 kibibyte", "10 kibibytes");
+        assertStringsEqualToBytes(1024L * 10L, "10k", "10kb", "10Ki", "10kib", "10 KiB", "10 kibibyte", "10 kibibytes");
     }
 
     @Test
@@ -50,23 +50,40 @@ public final class HumanReadableByteCountTests {
 
     @Test
     public void testParseMebiBytes() {
-        assertStringsEqualToBytes(10L * 1024L * 1024L, "10m", "10mb", "10 mebibyte", "10 mebibytes");
+        assertStringsEqualToBytes(
+                10L * 1024L * 1024L, "10m", "10mb", "10Mi", "10mib", "10 MiB", "10 mebibyte", "10 mebibytes");
     }
 
     @Test
     public void testParseGibiBytes() {
-        assertStringsEqualToBytes(10L * 1024L * 1024L * 1024L, "10g", "10gb", "10 gibibyte", "10 gibibytes");
+        assertStringsEqualToBytes(
+                10L * 1024L * 1024L * 1024L, "10g", "10gb", "10Gi", "10gib", "10 GiB", "10 gibibyte", "10 gibibytes");
     }
 
     @Test
     public void testParseTebiBytes() {
-        assertStringsEqualToBytes(10L * 1024L * 1024L * 1024L * 1024L, "10t", "10tb", "10 tebibyte", "10 tebibytes");
+        assertStringsEqualToBytes(
+                10L * 1024L * 1024L * 1024L * 1024L,
+                "10t",
+                "10tb",
+                "10Ti",
+                "10tib",
+                "10 TiB",
+                "10 tebibyte",
+                "10 tebibytes");
     }
 
     @Test
     public void testParsePebiBytes() {
         assertStringsEqualToBytes(
-                10L * 1024L * 1024L * 1024L * 1024L * 1024L, "10p", "10pb", "10 pebibyte", "10 " + "pebibytes");
+                10L * 1024L * 1024L * 1024L * 1024L * 1024L,
+                "10p",
+                "10pb",
+                "10Pi",
+                "10pib",
+                "10 PiB",
+                "10 pebibyte",
+                "10 pebibytes");
     }
 
     @Test
